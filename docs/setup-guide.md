@@ -9,7 +9,7 @@ Step-by-step instructions to get Job Hunter running.
    python3 --version
 ```
 
-2. **macOS** (for native notifications)
+2. **macOS** (for the reminder dialogs)
 
 3. **VS Code with Claude Code extension**
    - Install VS Code
@@ -82,7 +82,7 @@ You should see `hunter` in the list of connected servers.
 
 ### Daily Follow-up Reminders
 
-The `automation/reminder.py` script checks for stale applications and shows a macOS notification.
+The `automation/reminder.py` script checks for stale applications and shows a macOS dialog.
 
 #### Test it manually
 ```bash

@@ -8,13 +8,13 @@ An MCP-powered job application assistant that automates research, fit analysis, 
 
 Give it a job posting URL or "Role @ Company" and it will:
 
-1. **Research the company** — fetches website, news, culture info
+1. **Research the company** — fetches the company website and about page, then Claude summarizes what they do, culture and tech stack
 2. **Analyze your fit** — compares job requirements to your CV, identifies matches and gaps
 3. **Suggest contacts** — who to reach out to and how to find them
 4. **Draft outreach** — personalized email ready to send
 5. **Generate PDF report** — professional document with all findings
-6. **Track applications** — persistent database of where you've applied
-7. **Daily reminders** — notifies you to follow up on stale applications
+6. **Track applications** — a local JSON tracker of where you've applied and each application's status
+7. **Daily reminders** — a macOS dialog asks you to follow up on applications with no update after 7 days
 
 ## Tech Stack
 
@@ -30,7 +30,7 @@ Give it a job posting URL or "Role @ Company" and it will:
 ### Prerequisites
 
 - Python 3.11+
-- macOS (for notifications)
+- macOS (for the reminder dialogs)
 - Claude Code (VS Code extension)
 
 ### Setup
@@ -96,6 +96,7 @@ This runs the complete pipeline and generates a PDF report.
 | `draft_outreach(...)` | Draft a personalized message |
 | `generate_report(...)` | Create PDF report |
 | `save_application(...)` | Track an application |
+| `update_application(id, status)` | Change an application's status or notes |
 | `list_applications()` | View tracked applications |
 
 ## Project Structure
@@ -120,7 +121,7 @@ job-hunter/
 
 ## Automation
 
-The `reminder.py` script checks for applications with status "applied" that are older than 7 days. It shows a macOS notification asking for an update:
+The `reminder.py` script checks for applications marked "applied" at least 7 days ago. It shows a macOS dialog asking for an update:
 
 - **Interviewing** — marks as interviewing
 - **Rejected** — marks as rejected
@@ -143,7 +144,7 @@ I built Job Hunter with Claude Code as my main development tool. My role was dec
 A few decisions I made along the way:
 
 - **Small, composable tools.** Each step (parse a posting, research a company, compare against my CV, draft outreach, save to the tracker) is its own MCP tool, so I can run the whole pipeline with `full_analysis` or call one step on its own.
-- **A human stays in the loop.** The tool drafts outreach but always asks for my approval before anything is sent.
+- **A human stays in the loop.** The analysis runs end to end without stopping, but it only produces drafts and a report. Nothing is ever sent; I decide what to send myself.
 - **Personal data stays local.** My CV lives in a git-ignored `CLAUDE.md` and the tracker and reports in a git-ignored `data/` folder, so nothing personal ends up in the repo.
 - **Tested on real use.** I use it in my own job search, from assessing postings to tracking where I've applied.
 
@@ -151,7 +152,7 @@ Later I added tests and a CI pipeline. The first CI run caught a real problem: `
 
 ## Testing
 
-Tests cover the application tracker, follow-up reminders and PDF report generation. They run against a temporary data folder, so your own `data/` is never touched.
+Tests cover the application tracker, follow-up reminders, report filenames and PDF generation (including text with `<`, `&` and markdown bold). They run against a temporary data folder, so your own `data/` is never touched.
 
 ```bash
 pip install pytest ruff
@@ -163,4 +164,4 @@ GitHub Actions runs the same lint and tests on every push and pull request, on P
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).

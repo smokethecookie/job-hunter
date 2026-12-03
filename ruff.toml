@@ -1,5 +1,5 @@
 line-length = 120
 
 [lint]
-# Pyflakes (real bugs: unused imports, undefined names) and import errors only.
-select = ["F", "E9"]
+# Pyflakes (real bugs: unused imports, undefined names), import errors and trailing whitespace.
+select = ["F", "E9", "W291", "W293"]
