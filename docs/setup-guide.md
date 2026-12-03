@@ -157,9 +157,9 @@ Some sites block scraping. Try:
 - Pasting the job description directly
 - Using "Role @ Company" format instead
 
-### Notifications not appearing
+### Reminder dialog not appearing
 
-1. Check macOS notification permissions for Terminal/iTerm
+1. When run from cron, macOS may block the dialog. Check System Settings → Privacy & Security → Automation, and allow your terminal or cron to control System Events
 2. Run the script manually to test:
 ```bash
    python automation/reminder.py

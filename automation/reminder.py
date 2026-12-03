@@ -24,7 +24,7 @@ end run
 
 
 def get_stale_applications():
-    """Find applications marked "applied" more than DAYS_THRESHOLD days ago."""
+    """Find applications marked "applied" at least DAYS_THRESHOLD days ago."""
     if not APPLICATIONS_FILE.exists():
         return []
 
@@ -100,8 +100,11 @@ def main():
             update_application(app["id"], "interviewing")
             print(f"Marked {app['company']} as interviewing")
 
-        else:
+        elif response == "Snooze":
             print(f"Snoozed {app['company']}")
+
+        else:
+            print(f"No answer for {app['company']}, will ask again next run")
 
 
 if __name__ == "__main__":

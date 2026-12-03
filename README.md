@@ -8,7 +8,7 @@ An MCP-powered job application assistant that automates research, fit analysis, 
 
 Give it a job posting URL or "Role @ Company" and it will:
 
-1. **Research the company** — fetches the company website and about page, then Claude summarizes what they do, culture and tech stack
+1. **Research the company** — Claude summarizes what they do, culture and tech stack, using web search or the `research_company` tool, which fetches the company website and about page
 2. **Analyze your fit** — compares job requirements to your CV, identifies matches and gaps
 3. **Suggest contacts** — who to reach out to and how to find them
 4. **Draft outreach** — personalized email ready to send

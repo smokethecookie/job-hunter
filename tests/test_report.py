@@ -56,3 +56,8 @@ def test_generate_report_with_hostile_company_name(data_dir):
     assert "Report Generated" in msg
     pdfs = list((data_dir / "reports").glob("*.pdf"))
     assert len(pdfs) == 1 and pdfs[0].name.startswith("tmp-evil-dev-ops-")
+
+
+def test_slugify_transliterates_nordic_letters():
+    assert server.slugify("Göteborg Energi") == "goteborg-energi"
+    assert server.slugify("Åhléns") == "ahlens"
